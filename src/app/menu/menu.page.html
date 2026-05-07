@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Menu Principal</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="menu-content">
+  <div class="menu-header">
+    <ion-icon name="construct-outline" class="menu-logo"></ion-icon>
+    <h2>Chamados Técnicos</h2>
+    <p>Selecione uma opção</p>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-card" *ngFor="let item of menuItems" (click)="navegar(item.rota)"
+         [style.--card-color]="item.cor">
+      <div class="card-icon-wrapper">
+        <ion-icon [name]="item.icone"></ion-icon>
+      </div>
+      <span class="card-titulo">{{ item.titulo }}</span>
+    </div>
+  </div>
+
+  <div class="menu-sair">
+    <ion-button expand="block" color="danger" fill="outline" (click)="sair()" shape="round">
+      <ion-icon name="log-out-outline" slot="start"></ion-icon>
+      Sair do Sistema
+    </ion-button>
+  </div>
+</ion-content>

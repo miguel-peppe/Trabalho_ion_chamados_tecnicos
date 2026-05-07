@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Lista de Técnicos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="list-content">
+  <!-- Mensagem quando não há técnicos -->
+  <div class="empty-state" *ngIf="tecnicos.length === 0">
+    <ion-icon name="people-outline"></ion-icon>
+    <h3>Nenhum técnico cadastrado</h3>
+    <p>Cadastre um novo técnico para começar</p>
+    <ion-button routerLink="/cadastro-tecnico" shape="round" size="small">
+      <ion-icon name="add-outline" slot="start"></ion-icon>
+      Cadastrar Técnico
+    </ion-button>
+  </div>
+
+  <!-- Lista de técnicos -->
+  <ion-list *ngIf="tecnicos.length > 0" class="tecnicos-list">
+    <ion-item-sliding *ngFor="let tecnico of tecnicos">
+      <ion-item lines="none" class="tecnico-card">
+        <div class="tecnico-icon-wrapper" slot="start">
+          <ion-icon [name]="getIconeEspecialidade(tecnico.especialidade)"></ion-icon>
+        </div>
+        <ion-label>
+          <h2 class="tecnico-nome">{{ tecnico.nome }}</h2>
+          <div class="tecnico-info">
+            <span class="info-item">
+              <ion-icon name="construct-outline"></ion-icon>
+              {{ tecnico.especialidade }}
+            </span>
+            <span class="info-item">
+              <ion-icon name="call-outline"></ion-icon>
+              {{ tecnico.contato }}
+            </span>
+          </div>
+          <ion-badge [color]="getCorSituacao(tecnico.situacao)">{{ tecnico.situacao }}</ion-badge>
+        </ion-label>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="excluirTecnico(tecnico.id)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <!-- FAB para adicionar -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button routerLink="/cadastro-tecnico" color="danger">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

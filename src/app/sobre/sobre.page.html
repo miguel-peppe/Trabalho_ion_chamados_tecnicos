@@ -1,0 +1,69 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Sobre</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="sobre-content">
+  <div class="sobre-container">
+    <!-- Logo e nome -->
+    <div class="sobre-header">
+      <div class="logo-wrapper">
+        <ion-icon name="construct-outline"></ion-icon>
+      </div>
+      <h1>{{ appInfo.nome }}</h1>
+      <p class="versao">Versão {{ appInfo.versao }}</p>
+    </div>
+
+    <!-- Informações -->
+    <div class="info-section">
+      <h3 class="section-title">
+        <ion-icon name="school-outline"></ion-icon>
+        Informações Acadêmicas
+      </h3>
+
+      <div class="info-row">
+        <span class="info-label">Aluno</span>
+        <span class="info-value">{{ appInfo.aluno }}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="info-label">Disciplina</span>
+        <span class="info-value">{{ appInfo.disciplina }}</span>
+      </div>
+    </div>
+
+    <!-- Objetivo -->
+    <div class="info-section">
+      <h3 class="section-title">
+        <ion-icon name="bulb-outline"></ion-icon>
+        Objetivo do Projeto
+      </h3>
+      <p class="objetivo-texto">{{ appInfo.objetivo }}</p>
+    </div>
+
+    <!-- Tecnologias -->
+    <div class="info-section">
+      <h3 class="section-title">
+        <ion-icon name="code-outline"></ion-icon>
+        Tecnologias Utilizadas
+      </h3>
+
+      <div class="tech-grid">
+        <div class="tech-item" *ngFor="let tech of appInfo.tecnologias">
+          <ion-icon [name]="tech.icone"></ion-icon>
+          <span>{{ tech.nome }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Observação -->
+    <div class="info-section observacao">
+      <ion-icon name="information-circle-outline" class="obs-icon"></ion-icon>
+      <p>Este aplicativo não utiliza banco de dados. Os dados são armazenados em memória e serão perdidos ao fechar o aplicativo.</p>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,94 @@
+.list-content {
+  --background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 20px;
+  text-align: center;
+
+  ion-icon {
+    font-size: 80px;
+    color: rgba(255, 255, 255, 0.2);
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 20px;
+    margin: 0 0 8px;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 14px;
+    margin: 0 0 20px;
+  }
+}
+
+.chamados-list {
+  background: transparent;
+  padding: 8px 16px;
+}
+
+.chamado-card {
+  --background: rgba(255, 255, 255, 0.06);
+  --border-radius: 12px;
+  --padding-start: 8px;
+  --padding-end: 16px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  .prioridade-indicator {
+    width: 4px;
+    height: 50px;
+    border-radius: 4px;
+    margin-right: 12px;
+  }
+
+  .chamado-titulo {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .chamado-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 8px;
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 13px;
+
+      ion-icon {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .chamado-badges {
+    display: flex;
+    gap: 8px;
+
+    ion-badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+  }
+}
+
+ion-fab-button {
+  --box-shadow: 0 6px 20px rgba(233, 69, 96, 0.5);
+}

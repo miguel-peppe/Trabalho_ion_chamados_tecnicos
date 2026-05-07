@@ -1,0 +1,97 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/lista-chamados" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalhes do Chamado</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="detalhes-content">
+  <!-- Chamado não encontrado -->
+  <div class="empty-state" *ngIf="!chamado">
+    <ion-icon name="alert-circle-outline"></ion-icon>
+    <h3>Chamado não encontrado</h3>
+    <p>O chamado solicitado não existe ou foi removido.</p>
+    <ion-button routerLink="/lista-chamados" shape="round" size="small">
+      <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+      Voltar à Lista
+    </ion-button>
+  </div>
+
+  <!-- Detalhes do chamado -->
+  <div class="detalhes-container" *ngIf="chamado">
+    <!-- Cabeçalho do chamado -->
+    <div class="chamado-header">
+      <div class="chamado-id">#{{ chamado.id }}</div>
+      <h2 class="chamado-titulo">{{ chamado.titulo }}</h2>
+      <div class="chamado-badges">
+        <ion-badge [color]="getCorStatus(chamado.status)">{{ chamado.status }}</ion-badge>
+        <ion-badge class="prioridade-badge" [style.background-color]="getCorPrioridade(chamado.prioridade)">{{ chamado.prioridade }}</ion-badge>
+      </div>
+    </div>
+
+    <!-- Informações do solicitante -->
+    <div class="info-section">
+      <h3 class="section-title">
+        <ion-icon name="person-outline"></ion-icon>
+        Solicitante
+      </h3>
+      <div class="info-row">
+        <span class="info-label">Nome</span>
+        <span class="info-value">{{ chamado.solicitante }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Setor</span>
+        <span class="info-value">{{ chamado.setor || 'Não informado' }}</span>
+      </div>
+    </div>
+
+    <!-- Informações do chamado -->
+    <div class="info-section">
+      <h3 class="section-title">
+        <ion-icon name="document-text-outline"></ion-icon>
+        Detalhes do Problema
+      </h3>
+      <div class="info-row">
+        <span class="info-label">Descrição</span>
+        <span class="info-value descricao">{{ chamado.descricao }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Data de Abertura</span>
+        <span class="info-value">{{ chamado.dataAbertura }}</span>
+      </div>
+    </div>
+
+    <!-- Informações do técnico -->
+    <div class="info-section">
+      <h3 class="section-title">
+        <ion-icon name="build-outline"></ion-icon>
+        Técnico Responsável
+      </h3>
+      <div class="info-row">
+        <span class="info-label">Técnico</span>
+        <span class="info-value">{{ chamado.tecnico }}</span>
+      </div>
+    </div>
+
+    <!-- Observação -->
+    <div class="info-section" *ngIf="chamado.observacao">
+      <h3 class="section-title">
+        <ion-icon name="chatbubble-outline"></ion-icon>
+        Observação
+      </h3>
+      <div class="info-row">
+        <span class="info-value descricao">{{ chamado.observacao }}</span>
+      </div>
+    </div>
+
+    <!-- Botão de atualizar status -->
+    <div class="detalhes-actions">
+      <ion-button expand="block" (click)="atualizarStatus()" shape="round" class="btn-atualizar">
+        <ion-icon name="refresh-outline" slot="start"></ion-icon>
+        Atualizar Status
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

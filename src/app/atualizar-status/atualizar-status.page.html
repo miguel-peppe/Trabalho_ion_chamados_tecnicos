@@ -1,0 +1,69 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="'/detalhes-chamado/' + (chamado?.id || '')" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Atualizar Status</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="status-content">
+  <!-- Chamado não encontrado -->
+  <div class="empty-state" *ngIf="!chamado">
+    <ion-icon name="alert-circle-outline"></ion-icon>
+    <h3>Chamado não encontrado</h3>
+    <ion-button routerLink="/lista-chamados" shape="round" size="small">
+      Voltar à Lista
+    </ion-button>
+  </div>
+
+  <!-- Formulário de atualização -->
+  <div class="status-container" *ngIf="chamado">
+    <!-- Info resumida do chamado -->
+    <div class="chamado-resumo">
+      <div class="resumo-id">#{{ chamado.id }}</div>
+      <h3>{{ chamado.titulo }}</h3>
+      <p>{{ chamado.solicitante }} - {{ chamado.setor }}</p>
+    </div>
+
+    <!-- Status atual -->
+    <div class="status-atual">
+      <span class="label">Status Atual:</span>
+      <ion-badge [style.background-color]="getCorStatus(chamado.status)">{{ chamado.status }}</ion-badge>
+    </div>
+
+    <!-- Formulário -->
+    <div class="form-section">
+      <h3 class="section-title">
+        <ion-icon name="refresh-outline"></ion-icon>
+        Novo Status
+      </h3>
+
+      <ion-item lines="none" class="form-item">
+        <ion-label position="floating">Status *</ion-label>
+        <ion-select [(ngModel)]="novoStatus" placeholder="Selecione o novo status" interface="action-sheet">
+          <ion-select-option *ngFor="let s of statusOptions" [value]="s">{{ s }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </div>
+
+    <div class="form-section">
+      <h3 class="section-title">
+        <ion-icon name="chatbubble-outline"></ion-icon>
+        Observação do Atendimento
+      </h3>
+
+      <ion-item lines="none" class="form-item">
+        <ion-label position="floating">Observação</ion-label>
+        <ion-textarea [(ngModel)]="novaObservacao" rows="4" placeholder="Registre detalhes do atendimento"></ion-textarea>
+      </ion-item>
+    </div>
+
+    <div class="form-actions">
+      <ion-button expand="block" (click)="salvar()" shape="round" class="btn-salvar">
+        <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+        Salvar Alterações
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

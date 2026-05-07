@@ -1,0 +1,144 @@
+.sobre-content {
+  --background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.sobre-container {
+  padding: 16px;
+}
+
+.sobre-header {
+  text-align: center;
+  padding: 30px 20px;
+
+  .logo-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #e94560, #c23152);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 8px 24px rgba(233, 69, 96, 0.4);
+
+    ion-icon {
+      font-size: 40px;
+      color: #ffffff;
+    }
+  }
+
+  h1 {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+
+  .versao {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 13px;
+    margin: 0;
+  }
+}
+
+.info-section {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+
+  .section-title {
+    color: #e94560;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    ion-icon {
+      font-size: 18px;
+    }
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 14px;
+    }
+
+    .info-value {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  }
+
+  .objetivo-texto {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  &.observacao {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(233, 69, 96, 0.08);
+    border-color: rgba(233, 69, 96, 0.2);
+
+    .obs-icon {
+      font-size: 24px;
+      color: #e94560;
+      min-width: 24px;
+      margin-top: 2px;
+    }
+
+    p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 0;
+    }
+  }
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+
+  .tech-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    ion-icon {
+      font-size: 20px;
+      color: #e94560;
+    }
+
+    span {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 13px;
+      font-weight: 500;
+    }
+  }
+}

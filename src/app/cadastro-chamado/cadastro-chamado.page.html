@@ -1,0 +1,91 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cadastrar Chamado</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="form-content">
+  <div class="form-container">
+    <div class="form-section">
+      <h3 class="section-title">
+        <ion-icon name="person-outline"></ion-icon>
+        Dados do Solicitante
+      </h3>
+
+      <ion-item lines="none" class="form-item">
+        <ion-label position="floating">Solicitante *</ion-label>
+        <ion-input [(ngModel)]="chamado.solicitante" type="text" placeholder="Nome do solicitante"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="form-item">
+        <ion-label position="floating">Setor</ion-label>
+        <ion-select [(ngModel)]="chamado.setor" placeholder="Selecione o setor" interface="action-sheet">
+          <ion-select-option *ngFor="let setor of setores" [value]="setor">{{ setor }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </div>
+
+    <div class="form-section">
+      <h3 class="section-title">
+        <ion-icon name="document-text-outline"></ion-icon>
+        Dados do Chamado
+      </h3>
+
+      <ion-item lines="none" class="form-item">
+        <ion-label position="floating">Título do Chamado *</ion-label>
+        <ion-input [(ngModel)]="chamado.titulo" type="text" placeholder="Título do problema"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="form-item">
+        <ion-label position="floating">Descrição do Problema *</ion-label>
+        <ion-textarea [(ngModel)]="chamado.descricao" rows="3" placeholder="Descreva o problema"></ion-textarea>
+      </ion-item>
+
+      <ion-item lines="none" class="form-item">
+        <ion-label position="floating">Prioridade *</ion-label>
+        <ion-select [(ngModel)]="chamado.prioridade" placeholder="Selecione a prioridade" interface="action-sheet">
+          <ion-select-option *ngFor="let p of prioridades" [value]="p">{{ p }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item lines="none" class="form-item">
+        <ion-label position="floating">Data de Abertura</ion-label>
+        <ion-input [(ngModel)]="chamado.dataAbertura" type="date"></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="form-section">
+      <h3 class="section-title">
+        <ion-icon name="build-outline"></ion-icon>
+        Técnico Responsável
+      </h3>
+
+      <ion-item lines="none" class="form-item">
+        <ion-label position="floating">Técnico *</ion-label>
+        <ion-select [(ngModel)]="chamado.tecnico" placeholder="Selecione o técnico" interface="action-sheet">
+          <ion-select-option *ngFor="let t of tecnicosAtivos" [value]="t.nome">{{ t.nome }} - {{ t.especialidade }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item lines="none" class="form-item">
+        <ion-label position="floating">Observação</ion-label>
+        <ion-textarea [(ngModel)]="chamado.observacao" rows="2" placeholder="Observações adicionais"></ion-textarea>
+      </ion-item>
+    </div>
+
+    <div class="form-actions">
+      <ion-button expand="block" (click)="salvar()" shape="round" class="btn-salvar">
+        <ion-icon name="save-outline" slot="start"></ion-icon>
+        Salvar Chamado
+      </ion-button>
+
+      <ion-button expand="block" fill="outline" (click)="limparFormulario()" shape="round" color="medium">
+        <ion-icon name="trash-outline" slot="start"></ion-icon>
+        Limpar Formulário
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

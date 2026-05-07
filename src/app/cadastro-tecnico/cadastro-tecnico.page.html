@@ -1,0 +1,69 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cadastrar Técnico</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="form-content">
+  <div class="form-container">
+    <div class="form-section">
+      <h3 class="section-title">
+        <ion-icon name="person-outline"></ion-icon>
+        Dados do Técnico
+      </h3>
+
+      <ion-item lines="none" class="form-item">
+        <ion-label position="floating">Nome do Técnico *</ion-label>
+        <ion-input [(ngModel)]="tecnico.nome" type="text" placeholder="Nome completo do técnico"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="form-item">
+        <ion-label position="floating">Especialidade *</ion-label>
+        <ion-select [(ngModel)]="tecnico.especialidade" placeholder="Selecione a especialidade" interface="action-sheet">
+          <ion-select-option *ngFor="let e of especialidades" [value]="e">{{ e }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </div>
+
+    <div class="form-section">
+      <h3 class="section-title">
+        <ion-icon name="call-outline"></ion-icon>
+        Contato
+      </h3>
+
+      <ion-item lines="none" class="form-item">
+        <ion-label position="floating">Telefone ou E-mail *</ion-label>
+        <ion-input [(ngModel)]="tecnico.contato" type="text" placeholder="Telefone ou e-mail"></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="form-section">
+      <h3 class="section-title">
+        <ion-icon name="toggle-outline"></ion-icon>
+        Situação
+      </h3>
+
+      <ion-item lines="none" class="form-item">
+        <ion-label position="floating">Situação</ion-label>
+        <ion-select [(ngModel)]="tecnico.situacao" placeholder="Selecione a situação" interface="action-sheet">
+          <ion-select-option *ngFor="let s of situacoes" [value]="s">{{ s }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </div>
+
+    <div class="form-actions">
+      <ion-button expand="block" (click)="salvar()" shape="round" class="btn-salvar">
+        <ion-icon name="save-outline" slot="start"></ion-icon>
+        Salvar Técnico
+      </ion-button>
+
+      <ion-button expand="block" fill="outline" (click)="limparFormulario()" shape="round" color="medium">
+        <ion-icon name="trash-outline" slot="start"></ion-icon>
+        Limpar Formulário
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

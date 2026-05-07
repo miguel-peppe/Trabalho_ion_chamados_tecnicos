@@ -1,0 +1,116 @@
+.resumo-content {
+  --background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.resumo-container {
+  padding: 16px;
+}
+
+.totais-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+
+  .total-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+
+    ion-icon {
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    .total-numero {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .total-label {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: 500;
+    }
+
+    &.chamados {
+      ion-icon {
+        color: #e94560;
+      }
+      border-color: rgba(233, 69, 96, 0.3);
+    }
+
+    &.tecnicos {
+      ion-icon {
+        color: #533483;
+      }
+      border-color: rgba(83, 52, 131, 0.3);
+    }
+  }
+}
+
+.resumo-section {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+
+  .section-title {
+    color: #e94560;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    ion-icon {
+      font-size: 20px;
+    }
+  }
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  &:first-of-type {
+    padding-top: 0;
+  }
+
+  .stat-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .stat-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .stat-label {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 14px;
+    }
+  }
+
+  .stat-value {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+  }
+}
